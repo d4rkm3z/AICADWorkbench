@@ -1,0 +1,8 @@
+{
+    "python.defaultInterpreterPath": "C:/Program Files/FreeCAD 1.0/bin/python.exe",
+    "python.analysis.useLibraryCodeForTypes": true,
+    "python.analysis.diagnosticMode": "workspace",
+    "python.analysis.diagnosticSeverityOverrides": {
+        "reportMissingImports": "none"
+    }
+}
