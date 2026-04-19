@@ -1,13 +1,15 @@
 import FreeCAD as App
 import FreeCADGui as Gui
 
+
 class AICADWorkbench(Gui.Workbench):
 
     MenuText = "AI CAD Workbench"
     ToolTip = "LLM-powered CAD assistant"
 
     def Initialize(self):
-        App.Console.PrintMessage("Initializing {} workbench".format(self.MenuText))
+        App.Console.PrintMessage(
+            "Initializing {} workbench".format(self.MenuText))
         self.updateGui()
 
     def Activated(self):
@@ -34,7 +36,5 @@ class AICADWorkbench(Gui.Workbench):
     def Deactivated(self):
         pass
 
-    # Дополнительный метод для обновления GUI (если нужно)
     def updateGui(self):
         pass
-

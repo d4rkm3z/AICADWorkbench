@@ -1,20 +1,22 @@
-# core/ollama.py
 import requests
 from core.prompt import PromptEngine
 from core.builder import ModelBuilder
+from ui.preferencies import AICADPreferences, Settings
+
 
 class OllamaClient:
-    def __init__(self, model="deepseek-coder:6.7b"):
-        self.url = "http://localhost:11434/api/generate"
-        self.model = model
+    def __init__(self):
+        self.settings: Settings = AICADPreferences().getSettings()
+
+        print(self.settings)
 
     def ask(self, prompt):
-        res = requests.post(self.url, json={
-            "model": self.model,
+        res = requests.post(self.settings.model_base_url, json={
+            "model": self.settings.model_name,
             "prompt": PromptEngine.build(prompt),
             "stream": False
         })
-        
+
         print(res.json())
 
         data = res.json()
@@ -26,5 +28,3 @@ class OllamaClient:
             return f"OLLAMA ERROR: {data['error']}"
 
         return f"Unexpected response: {data}"
-    
-    

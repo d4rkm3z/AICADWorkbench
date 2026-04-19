@@ -1,5 +1,3 @@
-# core/prompt.py
-
 class PromptEngine:
 
     def build(self, user_text):

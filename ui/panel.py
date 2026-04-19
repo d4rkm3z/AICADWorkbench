@@ -1,11 +1,10 @@
-# ui/panel.py
-
 from PySide2 import QtWidgets
 import json
 
 from core.ollama import OllamaClient
 from core.prompt import PromptEngine
 from core.builder import ModelBuilder
+
 
 class AIPanel(QtWidgets.QDockWidget):
 
